@@ -1,0 +1,36 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { listening } from '../data/listening';
+const songLink = (slug: string, title: string) => listening[slug].recordings.find(r => r.title.toUpperCase() === title)?.url ?? listening[slug].platforms.Suno;
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
+---
+<SiteLayout title="Start Here" description="Discover the Meridian Court cinematic metal saga, choose a first song or follow the complete story from Arc Ø." current="music">
+  <section class="page-heading content-shell">
+    <p class="overline">YOUR FIRST STEP</p>
+    <h1>Every ending <em>begins.</em></h1>
+    <p>Meridian Court is a musical story universe. Each numbered album follows the unfolding saga, with songs and spoken Archives sharing the narrative. The Chronicles explore earlier historical periods.</p>
+  </section>
+  <section class="content-shell intro">
+    <div>
+      <h2>Begin the story</h2>
+      <p>For the complete experience, start with Arc Ø — The Last Architect. Listen in album order, including the Archives, then continue through the numbered Arcs.</p>
+      <div class="hero-actions">
+        <a class="button button-gold" href={base+'music/the-last-architect/'}>Explore The Last Architect</a>
+        <a class="button button-outline" href={listening['the-last-architect'].platforms.Suno} target="_blank" rel="noopener noreferrer">Listen on Suno ↗</a>
+      </div>
+    </div>
+    <div>
+      <h2>Discover the sound</h2>
+      <p>Prefer to sample the music first? These released songs represent different sides of Meridian Court. You can return to Arc Ø whenever you are ready to follow the full story.</p>
+      <ul>
+        <li><a class="text-link" href={songLink('all-that-might-have-been','THE PATTERN REMAINS')} target="_blank" rel="noopener noreferrer">The Pattern Remains ↗</a> — Chronicles · Meridian</li>
+        <li><a class="text-link" href={songLink('what-tomorrow-costs','NOT IN MY HANDS')} target="_blank" rel="noopener noreferrer">Not in My Hands ↗</a> — Chronicles · The First Circle</li>
+        <li><a class="text-link" href={songLink('the-lives-between','THE SAME SEAL')} target="_blank" rel="noopener noreferrer">The Same Seal ↗</a> — Arc V · Resonance</li>
+      </ul>
+    </div>
+  </section>
+  <section class="content-shell intro">
+    <div><h2>Follow the chapters</h2><p>Read the album stories as you listen. Detailed story sections and Archive transcripts may contain spoilers.</p><a class="button button-outline" href={base+'music/'}>All released albums</a></div>
+    <div><h2>Enter the Codex</h2><p>Explore the characters, places and mysteries behind the music, or consult the chronology when you want to see how the released stories connect.</p><div class="hero-actions"><a class="button button-gold" href={base+'archive/'}>Enter the Archive</a><a class="button button-outline" href={base+'chronology/'}>Chronology</a></div></div>
+  </section>
+</SiteLayout>

@@ -2,7 +2,7 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
 ---
-<SiteLayout title="Archive Investigation · The Unnumbered Folio" current="archive" description="A three-part investigation through the published Meridian Codex.">
+<SiteLayout noindex={true} title="Archive Investigation · The Unnumbered Folio" current="archive" description="A three-part investigation through the published Meridian Codex.">
 <main class="content-shell investigation">
  <nav><a href={base+'archive/registry/'}>← Court Registry</a></nav>
  <header><p class="overline">COURT REGISTRY · INVESTIGATION 001</p><h1>The Unnumbered <em>Folio</em></h1><p>Three marks appear in the margins of otherwise unrelated published records. Trace them, collect their fragments, and follow the recovered sequence to an unindexed testimony.</p></header>

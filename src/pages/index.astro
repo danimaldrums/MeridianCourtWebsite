@@ -4,7 +4,7 @@ import { artistProfiles, listening } from '../data/listening';
 import { arcs } from '../data/albums';
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
 ---
-<SiteLayout title="Every ending begins" current="home">
+<SiteLayout title="Every ending begins · Cinematic Progressive Metal & Story" current="home" description="Meridian Court is an independent cinematic progressive metal saga told through concept albums, spoken Archives and an illustrated science-fantasy universe.">
   <section class="hero">
     <div class="hero-stars" aria-hidden="true"></div>
     <div class="hero-illustration" aria-hidden="true"><img src={base + 'images/meridian-court-profile-art.webp'} alt="" decoding="async" fetchpriority="high" onerror="this.hidden=true" /></div>
@@ -15,6 +15,7 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
       <p class="hero-description">A cinematic metal saga of memory, consequence and the paths we choose to walk.</p>
       <div class="hero-actions">
         <a class="button button-gold" href={base + 'music/'}>Explore the music <span aria-hidden="true">↗</span></a>
+        <a class="button button-outline" href={base + 'start-here/'}>Start here</a>
         <a class="button button-outline" href={base + 'archive/'}>Enter the Archive</a>
       </div>
     </div>
@@ -37,7 +38,7 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
       <div class="art-panel tone-violet feature-art">
         <img class="approved-cover" src={base + 'images/arc-5-the-lives-between.png'} alt="Official Meridian Court artwork for The Lives Between" loading="lazy" decoding="async" onerror="this.hidden=true" />
         <div class="art-circle"></div><div class="art-halo"></div><div class="art-horizon"></div>
-        <div class="art-caption"><span>MERIDIAN COURT</span><strong>THE LIVES<br/>BETWEEN</strong><small>ARC IV · CONTINUANCE</small></div>
+        <div class="art-caption"><span>MERIDIAN COURT</span><strong>THE LIVES<br/>BETWEEN</strong><small>ARC V · RESONANCE</small></div>
       </div>
       <div class="feature-copy">
         <p class="overline">THE LATEST RELEASED NUMBERED ARC</p>

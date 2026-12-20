@@ -9,6 +9,7 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
     <p class="overline">THE SOUND OF THE STORY</p>
     <h1>The <em>Music</em></h1>
     <p>Every album opens another part of the world. Follow the numbered Arcs or discover a Chronicle from another era.</p>
+    <p><a class="text-link" href={base+'start-here/'}>New to Meridian Court? Start here →</a></p>
     <div class="platform-links" aria-label="Listen to Meridian Court">{Object.entries(artistProfiles).map(([platform,url])=><a class="album-story-link" href={url} target="_blank" rel="noopener noreferrer">{platform} ↗</a>)}</div>
   </section>
   <section class="catalog content-shell">

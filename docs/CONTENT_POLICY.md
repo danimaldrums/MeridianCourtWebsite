@@ -31,11 +31,11 @@ Before publishing:
 
 Use rich blacks, warm gold and restrained ivory alongside the secondary colours of individual released albums.
 
-The abstract CSS graphics and temporary compass-like site icon are **not** the canonical album covers or approved master logo. Replace them with approved exports in the public repository in the next phase. Never hotlink the private archive.
+Approved released album covers, master logo and artwork are now present in the public repository. CSS and SVG fallback artwork remains decorative, not canonical evidence. Never hotlink the private archive.
 
 ## Next passes
 
-Approved logo and covers, verified music links, individual album pages, responsive/accessibility review and public lore expansion.
+Maintain verified music links and approved artwork; review responsive accessibility and source fidelity. Approved released album pages are already published.
 
 ## Public Codex / Archive readers (2026-10-20)
 
@@ -112,3 +112,7 @@ The Return Address is an unattested transcription of a purported routing slip, w
 The creator approved a separate illustrated routing slip on 20 December 2026. The approved image displays the same two unverified Court fields, the circled destination and the handwritten words "Do not correct." It is an illustrative transcription, not an authenticated artefact. The hidden-folio asset allowlist stores it at `public/images/codex/the-return-address.webp` without adding it to the ordinary reference manifest. The hidden folio displays an accessible transcript and permits examination of the full-size image once the artwork is published.
 
 The approved routing slip was staged via the connected Git data API after byte-identity verification by Git blob hash; no manual transfer is needed for this asset. The established artwork intake workflow remains responsible for conversion, placement and removal from the inbox.
+
+## Search visibility and sharing (20 December 2026)
+
+Only public, indexable pages are included in the generated sitemap. Every hidden folio, local reader registry and investigation route retains noindex/nofollow and receives no canonical or social preview metadata. Do not list hidden routes in a public sitemap, robots directive or newcomer navigation; client-side discovery is not a confidentiality boundary. The site adds no tracking cookies or external analytics. Search ownership verification and analytics configuration are separate decisions.

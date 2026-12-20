@@ -13,7 +13,7 @@ const listen=listening[album.slug];
 const base=import.meta.env.BASE_URL.endsWith('/')?import.meta.env.BASE_URL:import.meta.env.BASE_URL+'/';
 const connections=story.references.map(slug=>codexBySlug.get(slug)).filter(Boolean);
 ---
-<SiteLayout title={album.title+' · The Story'} current="music" description={'Discover the story behind '+album.title+', a released Meridian Court album.'}>
+<SiteLayout title={album.title+' · The Story'} current="music" description={album.summary} socialImage={album.cover} socialImageAlt={'Official Meridian Court album cover for '+album.title}>
 <main class="content-shell album-story">
 <nav class="album-back"><a href={base+'music/#'+album.slug}>← All released albums</a></nav>
 <header class="album-story-hero">

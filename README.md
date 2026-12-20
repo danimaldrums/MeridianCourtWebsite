@@ -22,7 +22,7 @@ https://danimaldrums.github.io/MeridianCourtWebsite/
 
 ## Publishing boundary
 
-Only released story material is on the website: Arcs Ø–IV, Chronicles · Meridian and Chronicles · The First Circle (released on Suno on 11 November 2026). The unreleased Arc V development is excluded.
+Only released story material is on the website: Arcs Ø–V and both released Chronicles. Arc V was released on 16 December and Locked Canon on 20 December 2026. Arcs VI–VIII and private development are excluded.
 
 Approved album covers, the Meridian Court logo and profile illustration are used by the public site. CSS geometric illustrations remain as visual fallbacks where applicable.
 
@@ -30,9 +30,9 @@ No unverified streaming links have been invented. See [public-content policy](do
 
 ## Approved artwork integration (v0.2)
 
-The public site references seven released album covers, the approved Meridian Court logo and the profile illustration in `public/images/`. CSS fallback artwork remains in place where applicable. Exact filenames and safeguards are documented in `public/images/README.md`.
+The public site references eight released album covers, the approved Meridian Court logo and the profile illustration in `public/images/`. CSS fallback artwork remains in place where applicable. Exact filenames and safeguards are documented in `public/images/README.md`.
 
-The First Circle is released and its creator-approved cover is published as an optimised public WebP; Arc V artwork remains unpublished. The original cover is preserved in the private archive.
+The First Circle is released and its creator-approved cover is published as an optimised public WebP; The approved Arc V cover is also published. The original cover is preserved in the private archive.
 
 ## Public Codex (v0.4)
 
@@ -42,10 +42,14 @@ The three-mark hidden-record puzzle is published. It leads to **The Unindexed Re
 
 ## First Circle release (11 November 2026)
 
-*What Tomorrow Costs* is now a public, Locked Canon Chronicle. The album listing, spoiler-aware written story, historical chronology and five public Codex narrations have been updated. The creator-approved cover is published as `public/images/chronicles-first-circle-what-tomorrow-costs.webp`, and is used for the album catalogue, story page and narrated Archives. No unverified Suno album URL is published. Arc V remains unreleased.
+*What Tomorrow Costs* is now a public, Locked Canon Chronicle. The album listing, spoiler-aware written story, historical chronology and five public Codex narrations have been updated. The creator-approved cover is published as `public/images/chronicles-first-circle-what-tomorrow-costs.webp`, and is used for the album catalogue, story page and narrated Archives. No unverified Suno album URL is published. Arc V was subsequently released and locked in December 2026.
 
 ## First Circle character, world and history Codex (11 November 2026)
 
 Nine new public Codex references were added for Seren Vale, Cael Ordan, Elara Vey, Tavian Rho, Ilyra Sen, the two unnamed worlds, the original First Circle and Adaptation. Each includes an editorial overview, detailed chapters, linked published records and a deliberately unillustrated typography panel. They are available through the existing Codex, the new **History & decisions** chapter, Threads of History, Atlas (worlds), and the album's story page.
 
 To publish a creator-approved illustration later, upload it to `artwork/inbox/` using the subject's exact slug as the file stem; the artwork publisher now validates these new names alongside the existing references. Its completion triggers the Pages workflow. No unapproved character or place illustrations have been created.
+
+## Search and newcomer access (20 December 2026)
+
+The homepage and music catalogue link to Start Here. The shared layout emits canonical URLs and Open Graph/social metadata for indexable pages, using approved artwork. Album story pages use their own cover and description. `npm run build` generates `dist/sitemap.xml` and verifies canonical URLs and protected-route noindex metadata; it reports broken internal anchors as review warnings. Hidden folios and local registry/investigation routes are excluded from the sitemap and social metadata. No external tracking scripts or search-console credentials are installed. Submit the sitemap at `https://danimaldrums.github.io/MeridianCourtWebsite/sitemap.xml` after verifying site ownership in the search service.

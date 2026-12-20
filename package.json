@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview"
+    "build": "astro build && node scripts/check-and-index.mjs",
+    "preview": "astro preview",
+    "check:site": "node scripts/check-and-index.mjs"
   },
   "dependencies": {
     "astro": "^5.16.0"
