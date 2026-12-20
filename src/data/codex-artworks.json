@@ -14,6 +14,7 @@
   "jonas-venn": "images/codex/jonas-venn.webp",
   "maria-veyr": "images/codex/maria-veyr.webp",
   "meridian-asteris": "images/codex/meridian-asteris.webp",
+  "north-observation-annex": "images/codex/north-observation-annex.webp",
   "seren-vale": "images/codex/seren-vale.webp",
   "tavian-rho": "images/codex/tavian-rho.webp",
   "the-boundary": "images/codex/the-boundary.webp",
@@ -26,5 +27,7 @@
   "the-original-first-circle": "images/codex/the-original-first-circle.webp",
   "the-seeker": "images/codex/the-seeker.webp",
   "the-seekers-road": "images/codex/the-seekers-road.webp",
-  "the-silent-peak": "images/codex/the-silent-peak.webp"
+  "the-silent-peak": "images/codex/the-silent-peak.webp",
+  "the-unknown-visitor": "images/codex/the-unknown-visitor.webp",
+  "the-unmapped-street": "images/codex/the-unmapped-street.webp"
 }
