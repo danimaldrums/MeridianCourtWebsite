@@ -1,0 +1,100 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
+---
+<SiteLayout title="The Return Address" current="archive" noindex={true} description="A recovered folio. Provenance unconfirmed.">
+  <section class="content-shell unindexed-stage">
+    <nav class="codex-breadcrumb" aria-label="Breadcrumb">
+      <a href={base+'archive/'}>← Return to the Codex</a>
+      <span aria-hidden="true">/</span>
+      <span>UNINDEXED</span>
+    </nav>
+    <header class="unindexed-header">
+      <p class="overline">RETAINED COPY · ROUTING UNVERIFIED</p>
+      <span class="unindexed-emblem" aria-hidden="true">◇</span>
+      <h1>The Return <em>Address</em></h1>
+      <p>An unattested leaf, preserved apart from the ordinary record.</p>
+    </header>
+    <section id="sealed-record" class="unindexed-seal" aria-live="polite">
+      <span class="unindexed-lock" aria-hidden="true">◇</span>
+      <h2>The folio remains sealed</h2>
+      <p id="unindexed-counter">Three marginal marks must be recovered before this leaf may be read.</p>
+      <a class="button button-outline" href={base+'archive/'}>Return to the Court index ↗</a>
+    </section>
+    <div id="revealed-record" hidden>
+      <div class="manuscript-book unindexed-manuscript">
+        <article class="manuscript-page manuscript-left unindexed-page">
+          <header class="manuscript-page-header"><span>RECOVERED LEAF</span><span>NO ASSIGNED NUMBER</span></header>
+          <span class="unindexed-page-mark" aria-hidden="true">◇</span>
+          <p class="folio-eyebrow">RECORD CLASS: UNVERIFIED / AUTHOR UNKNOWN</p>
+          <h2>The routing <em>slip</em></h2>
+          <p class="unindexed-prelude">This loose, unsigned transcription purports to describe an item of correspondence. No original message or authenticated routing information accompanies it.</p>
+          <div class="return-slip" aria-label="Unverified transcription of routing slip">
+            <p class="folio-eyebrow">RETAINED TRANSCRIPTION · ORIGIN UNKNOWN</p>
+            <dl>
+              <dt>Origin</dt><dd>MERIDIAN COURT</dd>
+              <dt>Destination</dt><dd>MERIDIAN COURT</dd>
+              <dt>Verification</dt><dd>UNCONFIRMED</dd>
+            </dl>
+            <p class="return-slip-annotation">Do not correct.</p>
+          </div>
+          <p class="unindexed-prelude">Neither field can be authenticated. A copying error, a misread field or a fabrication remains possible.</p>
+          <div class="unindexed-page-note"><span>NO ORIGINAL ATTACHED</span><span>ORIGIN UNCONFIRMED</span></div>
+          <footer class="manuscript-page-footer"><span>NOT ALL RECORDS ARE FILED</span><span>—</span></footer>
+        </article>
+        <article class="manuscript-page manuscript-right unindexed-page">
+          <header class="manuscript-page-header"><span>THE RETURN ADDRESS</span><span>CONTINUED</span></header>
+          <div class="manuscript-decor" aria-hidden="true"><span>◇</span></div>
+          <h2>A note in an unfamiliar hand</h2>
+          <div class="unindexed-narrative">
+            <p>The first line was ordinary enough.</p>
+            <p>I read the line beneath it twice.</p>
+            <p>Both bore the name of the Court. I asked which entry I was supposed to correct. No answer was recorded.</p>
+            <p>On the duplicate, somebody had circled the second field. Two words were written beside it.</p>
+            <p><em>Do not correct.</em></p>
+            <p>I have left the slip out of the register. There is no recording attached, no recognisable stamp, and no way to know whether the second line belonged to the original.</p>
+            <p>One name is not proof of two places. Nor is it proof of one.</p>
+            <p>On the reverse, a single question:</p>
+            <blockquote>If this came from the Court, why was it addressed to the Court?</blockquote>
+          </div>
+          <div class="unindexed-final-mark"><span aria-hidden="true">◇</span><p>The remainder of the leaf is blank.</p></div>
+          <footer class="manuscript-page-footer"><span>THE ADDRESS REMAINS UNVERIFIED</span><span>—</span></footer>
+        </article>
+      </div>
+      <p class="unindexed-disclaimer">REGISTRY NOTICE · PROVENANCE UNCONFIRMED · Neither the author, the routing slip nor any connection to the reported transmission has been authenticated. No independent origin or affiliation is established.</p>
+      <a class="button button-outline" href={base+'archive/'}>Close the folio ↗</a>
+    </div>
+  </section>
+  <script is:inline>
+    (() => {
+      const sealed = document.getElementById('sealed-record');
+      const revealed = document.getElementById('revealed-record');
+      const counter = document.getElementById('unindexed-counter');
+      const assembled = new URLSearchParams(window.location.search).get('assembled') === 'the-same-name';
+      let found = 0;
+      let storageUnavailable = false;
+      if (!assembled) {
+        try {
+          const entries = JSON.parse(localStorage.getItem('meridian-court-return-address-v1') || '[]');
+          found = Array.isArray(entries) ? [1, 2, 3].filter(n => entries.includes(n)).length : 0;
+        } catch (_) { storageUnavailable = true; }
+      }
+      if (assembled || found === 3) {
+        sealed.hidden = true;
+        revealed.hidden = false;
+      } else if (storageUnavailable) {
+        counter.textContent = 'This browser could not read the recovered marks. Enable browser storage to continue.';
+      } else {
+        counter.textContent = found + ' of 3 marginal marks recovered. The street, the seal and the silent line hold the remainder.';
+      }
+    })();
+  </script>
+</SiteLayout>
+
+<style>
+.return-slip { margin: 1.5rem 0; padding: clamp(1rem, 3vw, 1.75rem); border: 1px solid #8b6a3f; box-shadow: 0 4px 18px #291b1030; background: #bc98552b; }
+.return-slip dl { margin: 1rem 0; }
+.return-slip dt { margin: .8rem 0 .25rem; font: 600 .72rem Inter, sans-serif; text-transform: uppercase; letter-spacing: .1em; color: #704822; }
+.return-slip dd { margin: 0; padding-bottom: .55rem; border-bottom: 1px solid #8b6a3f80; font: 600 clamp(1rem, 3vw, 1.4rem) Georgia, serif; overflow-wrap: anywhere; color: #33251b; }
+.return-slip-annotation { text-align: right; font: italic 1.2rem Georgia, serif; color: #7e452f; margin: 1rem 0 0; }
+</style>

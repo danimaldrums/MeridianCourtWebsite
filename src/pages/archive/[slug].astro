@@ -43,7 +43,17 @@ const albumNarrationSequence = record.kind === 'narration' ? codexRecords.filter
 const sequenceIndex = albumNarrationSequence.findIndex(item => item.slug === record.slug);
 const previousNarration = sequenceIndex > 0 ? albumNarrationSequence[sequenceIndex - 1] : undefined;
 const nextNarration = sequenceIndex >= 0 ? albumNarrationSequence[sequenceIndex + 1] : undefined;
-const hiddenMark = ({ 'the-seeker': { number:1, label:'I', fragment:'A PAGE' }, 'hall-of-architects': { number:2, label:'II', fragment:'WITHOUT A' }, 'the-path-within-archive-01': { number:3, label:'III', fragment:'NUMBER' } } as Record<string, {number:number;label:string;fragment:string}>)[record.slug];
+type HiddenMark = {number:number;label:string;fragment:string;key:string;route:string;token:string;caption:string;linkLabel:string;hint?:string};
+const firstPuzzle = {key:'meridian-court-folios-v1',route:'the-unindexed-record',token:'a-page-without-a-number',caption:'It does not belong to this sequence.',linkLabel:'Assemble the unindexed folio'};
+const resonancePuzzle = {key:'meridian-court-return-address-v1',route:'the-return-address',token:'the-same-name',caption:'The direction has been left undecided.',linkLabel:'Read the recovered folio',hint:'A missing street. A familiar seal. A line that should be silent.'};
+const hiddenMark = ({
+  'the-seeker': {...firstPuzzle,number:1,label:'I',fragment:'A PAGE'},
+  'hall-of-architects': {...firstPuzzle,number:2,label:'II',fragment:'WITHOUT A'},
+  'the-path-within-archive-01': {...firstPuzzle,number:3,label:'III',fragment:'NUMBER'},
+  'the-unmapped-street': {...resonancePuzzle,number:1,label:'I',fragment:'FROM'},
+  'the-second-signature': {...resonancePuzzle,number:2,label:'II',fragment:'TO'},
+  'the-unauthenticated-transmission': {...resonancePuzzle,number:3,label:'III',fragment:'THE SAME NAME'}
+} as Record<string,HiddenMark>)[record.slug];
 ---
 <SiteLayout title={record.title} current="archive">
   <aside class="codex-personal-ledger content-shell" aria-label="Personal reading ledger">
@@ -86,13 +96,14 @@ const hiddenMark = ({ 'the-seeker': { number:1, label:'I', fragment:'A PAGE' }, 
           </dl>
         </section>}
         {hiddenMark && <div class="manuscript-marginalia">
-          <button type="button" class="folio-mark" data-folio-number={hiddenMark.number} data-folio-fragment={hiddenMark.fragment} aria-label={'Examine unusual marginal mark '+hiddenMark.label} aria-expanded="false">✧<span class="folio-mark-dot" aria-hidden="true">◈</span></button>
-          <span class="folio-margin-caption">A mark in the margin. <em>It does not belong to this sequence.</em></span>
+          <button type="button" class="folio-mark" data-folio-number={hiddenMark.number} data-folio-fragment={hiddenMark.fragment} data-folio-key={hiddenMark.key} data-folio-token={hiddenMark.token} aria-label={'Examine unusual marginal mark '+hiddenMark.label} aria-expanded="false">✧<span class="folio-mark-dot" aria-hidden="true">◈</span></button>
+          <span class="folio-margin-caption">A mark in the margin. <em>{hiddenMark.caption}</em></span>
           <div class="folio-fragment" hidden aria-live="polite">
             <span>FRAGMENT {hiddenMark.label} / III</span>
             <strong>{hiddenMark.fragment}</strong>
             <small class="folio-progress"></small>
-            <a class="folio-last-link" href={base+'archive/the-unindexed-record/'} hidden>Assemble the unindexed folio ↗</a>
+            {hiddenMark.hint && <small>{hiddenMark.hint}</small>}
+            <a class="folio-last-link" href={base+'archive/'+hiddenMark.route+'/'} hidden>{hiddenMark.linkLabel} ↗</a>
           </div>
         </div>}
         <footer class="manuscript-page-footer"><span>THE RECORD ENDURES</span><span>Ⅰ</span></footer>
@@ -164,7 +175,7 @@ const hiddenMark = ({ 'the-seeker': { number:1, label:'I', fragment:'A PAGE' }, 
       const panel = document.querySelector('.folio-fragment');
       const lastLink = document.querySelector('.folio-last-link');
       const progress = document.querySelector('.folio-progress');
-      const key = 'meridian-court-folios-v1';
+      const key = button.dataset.folioKey;
       const read = () => {
         try { const saved = JSON.parse(localStorage.getItem(key) || '[]'); return Array.isArray(saved) ? saved.filter(x => [1,2,3].includes(x)) : []; }
         catch (_) { return []; }
@@ -176,7 +187,7 @@ const hiddenMark = ({ 'the-seeker': { number:1, label:'I', fragment:'A PAGE' }, 
         progress.textContent = marks.length+' of 3 marginal marks observed.';
         if ([1,2,3].every(id => marks.includes(id))) {
           const destination = new URL(lastLink.getAttribute('href'), window.location.href);
-          destination.searchParams.set('assembled', 'a-page-without-a-number');
+          destination.searchParams.set('assembled', button.dataset.folioToken);
           lastLink.href = destination.toString();
           lastLink.hidden = false;
         }
@@ -186,7 +197,12 @@ const hiddenMark = ({ 'the-seeker': { number:1, label:'I', fragment:'A PAGE' }, 
         const marks = read();
         const id = Number(button.dataset.folioNumber);
         if (!marks.includes(id)) marks.push(id);
-        try { localStorage.setItem(key, JSON.stringify(marks)); } catch (_) {}
+        try { localStorage.setItem(key, JSON.stringify(marks)); } catch (_) {
+          panel.hidden = false;
+          button.setAttribute('aria-expanded', 'true');
+          progress.textContent = 'Browser storage is unavailable; enable it to collect the three marks.';
+          return;
+        }
         show();
         if (lastLink.hidden === false) lastLink.focus();
       });
