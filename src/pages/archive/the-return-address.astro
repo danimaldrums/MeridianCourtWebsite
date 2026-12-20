@@ -1,5 +1,8 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+const slipAvailable = existsSync(resolve('public/images/codex/the-return-address.webp'));
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
 ---
 <SiteLayout title="The Return Address" current="archive" noindex={true} description="A recovered folio. Provenance unconfirmed.">
@@ -29,6 +32,23 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
           <p class="folio-eyebrow">RECORD CLASS: UNVERIFIED / AUTHOR UNKNOWN</p>
           <h2>The routing <em>slip</em></h2>
           <p class="unindexed-prelude">This loose, unsigned transcription purports to describe an item of correspondence. No original message or authenticated routing information accompanies it.</p>
+          {slipAvailable && <figure class="return-slip-image">
+            <a href={base+'images/codex/the-return-address.webp'} target="_blank" rel="noopener noreferrer" aria-label="View the recovered routing slip at full size">
+              <img src={base+'images/codex/the-return-address.webp'} alt="A weathered unsigned routing slip: origin Meridian Court, destination Meridian Court (circled), verification unconfirmed. A handwritten annotation reads Do not correct." width="1448" height="1086" loading="lazy" decoding="async" />
+            </a>
+            <figcaption>Retained transcription · <a href={base+'images/codex/the-return-address.webp'} target="_blank" rel="noopener noreferrer">Examine at full size ↗</a></figcaption>
+          </figure>}
+          {slipAvailable ? <details class="return-slip-transcript">
+            <summary>Read the transcription</summary>
+            <div class="return-slip" aria-label="Unverified transcription of routing slip">
+              <dl>
+                <dt>Origin</dt><dd>MERIDIAN COURT</dd>
+                <dt>Destination</dt><dd>MERIDIAN COURT</dd>
+                <dt>Verification</dt><dd>UNCONFIRMED</dd>
+              </dl>
+              <p class="return-slip-annotation">Do not correct.</p>
+            </div>
+          </details> : 
           <div class="return-slip" aria-label="Unverified transcription of routing slip">
             <p class="folio-eyebrow">RETAINED TRANSCRIPTION · ORIGIN UNKNOWN</p>
             <dl>
@@ -37,7 +57,7 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
               <dt>Verification</dt><dd>UNCONFIRMED</dd>
             </dl>
             <p class="return-slip-annotation">Do not correct.</p>
-          </div>
+          </div>}
           <p class="unindexed-prelude">Neither field can be authenticated. A copying error, a misread field or a fabrication remains possible.</p>
           <div class="unindexed-page-note"><span>NO ORIGINAL ATTACHED</span><span>ORIGIN UNCONFIRMED</span></div>
           <footer class="manuscript-page-footer"><span>NOT ALL RECORDS ARE FILED</span><span>—</span></footer>
@@ -92,6 +112,12 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
 </SiteLayout>
 
 <style>
+.return-slip-image { margin: 1.5rem 0; }
+.return-slip-image a { display: block; color: inherit; }
+.return-slip-image img { display: block; width: 100%; height: auto; border: 1px solid #8b6a3f; box-shadow: 0 4px 18px #291b1040; }
+.return-slip-image figcaption { margin: .65rem 0; font: 600 .75rem Inter, sans-serif; color: #795331; }
+.return-slip-image figcaption a { display: inline-block; text-decoration: underline; text-underline-offset: .2em; }
+.return-slip-transcript summary { color: #704822; cursor: pointer; font: 600 .85rem Inter, sans-serif; padding: .7rem 0; }
 .return-slip { margin: 1.5rem 0; padding: clamp(1rem, 3vw, 1.75rem); border: 1px solid #8b6a3f; box-shadow: 0 4px 18px #291b1030; background: #bc98552b; }
 .return-slip dl { margin: 1rem 0; }
 .return-slip dt { margin: .8rem 0 .25rem; font: 600 .72rem Inter, sans-serif; text-transform: uppercase; letter-spacing: .1em; color: #704822; }

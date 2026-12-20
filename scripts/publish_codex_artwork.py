@@ -19,6 +19,8 @@ MANIFEST = ROOT / "src" / "data" / "codex-artworks.json"
 CANONICAL_RECORDS = ROOT / "src" / "data" / "codex.ts"
 FIRST_CIRCLE_RECORDS = ROOT / "src" / "data" / "first-circle.ts"
 RESONANCE_RECORDS = ROOT / "src" / "data" / "resonance.ts"
+# Website-only hidden folios are explicitly allowed but never added to the public Codex manifest.
+HIDDEN_FOLIO_SLUGS = {"the-unindexed-record", "the-return-address"}
 ALLOWED_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp"}
 MAX_INPUT_BYTES = 16 * 1024 * 1024
 MAX_IMAGE_PIXELS = 24_000_000
@@ -67,7 +69,7 @@ def convert(source: Path, target: Path) -> None:
 
 
 def main() -> None:
-    allowed = published_reference_slugs() | {"the-unindexed-record"}
+    allowed = published_reference_slugs() | HIDDEN_FOLIO_SLUGS
     files = sorted(f for f in INBOX.iterdir() if f.is_file() and f.name != "README.md" and not f.name.startswith("."))
     if not files:
         print("Artwork inbox is empty; nothing to publish.")
@@ -91,7 +93,7 @@ def main() -> None:
         slug = source.stem
         output = OUTPUT / f"{slug}.webp"
         convert(source, output)
-        if slug != "the-unindexed-record":
+        if slug not in HIDDEN_FOLIO_SLUGS:
             manifest[slug] = f"images/codex/{slug}.webp"
 
     MANIFEST.write_text(json.dumps(dict(sorted(manifest.items())), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

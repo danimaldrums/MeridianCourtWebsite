@@ -23,7 +23,7 @@ No changes to source code are required when replacing the same subject's portrai
 
 **If a workflow fails:** check the Actions tab for the validation message. The input image will remain in the inbox so it can be fixed. For manual runs: Actions → Publish approved Codex artwork → Run workflow.
 
-This is an upload-and-publish pipeline, not image generation. ChatGPT can prepare an optimised image file, but the current GitHub connector cannot ingest a generated image directly from ChatGPT's local file storage. One human upload bridges that gap. 
+This is an upload-and-publish pipeline, not image generation. ChatGPT can prepare an optimised image file for a human upload. Where supported by the connected Git data API, a creator-approved binary may also be staged directly after verifying its Git blob hash; the exact same approval and automated intake checks apply. 
 
 ## First Circle Chronicle — new pages (11 November 2026)
 
@@ -54,3 +54,7 @@ Upload only individually approved illustrations for these public reference recor
 - `the-unauthenticated-transmission.webp`
 
 Do not reveal the visitor's unidentified origin, the sender of the transmission or any unreleased narrative. The images are interpretive, not new canon.
+
+## Website-only hidden folios
+
+Approved artefact illustrations for the two hidden folios use the exact slugs `the-unindexed-record.webp` and `the-return-address.webp`. The processor writes them to `public/images/codex/` without adding either to the public Codex artwork manifest. Their artwork is an interpretation of unverified testimony, not a verified document or new locked lore.
