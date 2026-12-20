@@ -5,6 +5,26 @@
 export type IdentifierSource = 'spoken' | 'source' | 'sequence';
 export interface ArchiveDesignation { label:string; identifier:string; source:IdentifierSource }
 const designated: Record<string, ArchiveDesignation> = {
+  "the-lives-between-archive-01": {
+    "label": "ARCHIVE ENTRY 6482",
+    "identifier": "6482",
+    "source": "spoken"
+  },
+  "the-lives-between-archive-02": {
+    "label": "ARCHIVE ENTRY 47219",
+    "identifier": "47219",
+    "source": "spoken"
+  },
+  "the-lives-between-archive-03": {
+    "label": "ARCHIVE ENTRY 93107",
+    "identifier": "93107",
+    "source": "spoken"
+  },
+  "the-lives-between-archive-04": {
+    "label": "ARCHIVE ENTRY 83641",
+    "identifier": "83641",
+    "source": "spoken"
+  },
   "the-last-architect-archive-01": {
     "label": "ARCHIVE ENTRY 001",
     "identifier": "001",

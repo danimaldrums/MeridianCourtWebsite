@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { artistProfiles } from '../data/listening';
 
 interface Props {
   title: string;
@@ -60,7 +61,7 @@ const navigation = [
       <p class="footer-line">Protect possibility. Honour choice. Live with consequence.</p>
       <nav aria-label="Footer navigation">
         {navigation.map((item) => <a href={item.href}>{item.label}</a>)}
-        <a href="https://suno.com/@meridiancourt" target="_blank" rel="noopener noreferrer">Listen on Suno ↗</a>
+        {Object.entries(artistProfiles).map(([platform,url])=><a href={url} target="_blank" rel="noopener noreferrer">{platform} ↗</a>)}
       </nav>
       <small>© {new Date().getFullYear()} Meridian Court · An independent music and story universe</small>
     </footer>

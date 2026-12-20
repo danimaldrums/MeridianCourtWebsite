@@ -19,11 +19,12 @@ Before publishing:
 - Arc II — Beyond the Veil
 - Arc III — The Shattered Horizon
 - Arc IV — The Unwritten Dawn
+- Arc V — The Lives Between (released 16 December 2026; Locked Canon 20 December)
 - Chronicles · Meridian — All That Might Have Been
 - Chronicles · The First Circle — What Tomorrow Costs (released on Suno 11 November 2026)
 
 ## Excluded
-- Arc V / Resonance Cycle development
+- Unreleased Arcs VI–VIII and Resonance Cycle development
 - Internal governance, experiments and novel drafts
 
 ## Visual continuity
@@ -83,7 +84,7 @@ The approved Meridian portrait was uploaded to the GitHub artwork inbox on 20 Oc
 
 The approved released-album covers, site logo and profile artwork are now referenced by the website; earlier 'next phase' statements above are historical notes, not current publication status. All 19 Codex character/place/phenomenon artwork overrides are recorded in `src/data/codex-artworks.json`. The hidden three-mark route and **The Unindexed Record — The Shoreless Light** are published, including the separate notebook-style sketch at `public/images/codex/the-unindexed-record.webp`. The creator approved this as a website-exclusive mystery, **not** as confirmed historical testimony or Locked Canon. The secret sketch must not be added to the 19-reference Codex artwork manifest.
 
-The released catalogue now includes Arcs Ø–IV, Chronicles · Meridian and Chronicles · The First Circle. The creator confirmed release of *What Tomorrow Costs* on 11 November 2026. Arc V remains excluded pending publication. Official listening links must be verified before publication. The artwork publishing workflow and Pages deployment workflow are separate; verify that both complete and that the deployed asset is refreshed before declaring publication successful.
+The released catalogue now includes Arcs Ø–IV, Chronicles · Meridian and Chronicles · The First Circle. The creator confirmed release of *What Tomorrow Costs* on 11 November 2026. Arc V was excluded pending publication at the time of that update. Official listening links must be verified before publication. The artwork publishing workflow and Pages deployment workflow are separate; verify that both complete and that the deployed asset is refreshed before declaring publication successful.
 
 ## First Circle publication boundary (11 November 2026)
 
@@ -94,3 +95,10 @@ Publish only the approved First Circle narrative and five Archive scripts, never
 The public register now contains **28 editorial reference entries and 40 released narrated Archives**. The nine new historical references cover the five named First Circle protagonists, the two unnamed affected worlds, the original twelve's deliberative practice and Adaptation. The new `history` category distinguishes historical decisions and institutions from physical phenomena. These entries draw from approved Locked Canon, not from draft alternatives. Do not infer names for the other seven original participants, identify the unnamed worlds with later places or equate Adaptation with the later Continuance.
 
 New records are marked `artworkPending` and display a textual panel until the creator approves an illustration. Both individual records and the Atlas/related-record views check the approved artwork manifest first, so a processed image replaces the placeholder automatically. The approved artwork intake whitelist now includes the nine references stored in `src/data/first-circle.ts` while continuing to reject unapproved or unreleased entries.
+
+
+## Arc V and official listening integration (20 December 2026)
+
+The creator explicitly approved Arc V's promotion to Locked Canon. The catalogue, homepage feature, chronology and story guide now include Arc V, using the exact approved archive cover PNG. Publish only released story evidence and the four approved narration scripts, not private prompts or later Arcs. The public Codex has 35 reference records and 44 narrations; the seven new Arc V illustrations remain pending individual creator approval. The intake whitelist now includes their slugs. No authenticated counterpart Court, visitor identity or cause of the anomalies is established.
+
+The centrally maintained `src/data/listening.ts` registry contains verified public Suno links for all eight albums and 140 recordings in service order, plus official artist profiles and confirmed complete album links on other platforms. Only include an album-level link to a complete public release; incomplete/unverified platform availability is omitted rather than inferred. Direct song links are currently supplied on Suno, including individual Archive pages. Update links independently of canon. No private recordings are exposed.

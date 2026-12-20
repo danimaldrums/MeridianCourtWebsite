@@ -8,6 +8,8 @@ import { narrationsArcFour } from './narrations/arc-four';
 import { narrationsChronicleMeridian } from './narrations/chronicle-meridian';
 import { narrationsChronicleFirstCircle } from './narrations/chronicle-first-circle';
 import { firstCircleReferences } from './first-circle';
+import { resonanceReferences } from './resonance';
+import { narrationsArcFive } from './narrations/arc-five';
 
 export type CodexKind = 'character' | 'location' | 'phenomenon' | 'history' | 'narration';
 export interface CodexReference { slug:string; kind:Exclude<CodexKind,'narration'>; title:string; summary:string; body:string[]; albumSlug:string; albumTitle:string; related:string[]; artworkPending?:boolean }
@@ -61,7 +63,8 @@ export const referenceRecords: CodexReference[] = [
     "body": [
       "In All That Might Have Been, Asteris studies an anomalous residual pattern that persists when the models say it should disappear. Her work becomes inseparable from loss, responsibility and the question of whose life may be changed by another person's choice.",
       "In the later Court era she is known as Meridian Asteris. The Archive does not establish when or why Meridian became her primary name, or supply a continuous account of the history between the Chronicle and the Seeker era.",
-      "Across the released story, her responsibility is not to own the future. It is to protect the possibility of choices without denying their consequences."
+      "Across the released story, her responsibility is not to own the future. It is to protect the possibility of choices without denying their consequences.",
+      "In Arc V, Meridian sees a brief garden image suggesting an older brother-like figure. She refuses to take the image as proof or claim another person's life as a reunion."
     ],
     "albumSlug": "all-that-might-have-been",
     "albumTitle": "All That Might Have Been",
@@ -69,7 +72,8 @@ export const referenceRecords: CodexReference[] = [
       "asteris-home-world",
       "the-boundary",
       "the-celestial-engine",
-      "all-that-might-have-been-archive-01"
+      "all-that-might-have-been-archive-01",
+      "north-observation-annex"
     ]
   },
   {
@@ -117,7 +121,8 @@ export const referenceRecords: CodexReference[] = [
     "body": [
       "Amara Veyr is married to Corin Veyr. She remembers raising their daughter Maria, even though the surviving historical account does not preserve that life consistently.",
       "Her testimony confronts the Court with something no technical correction can easily settle: a remembered person and the relationships left behind.",
-      "Through the first Continuance, the Court acknowledges Maria within a Witness Record. The acknowledgement is not the same as bringing her back."
+      "Through the first Continuance, the Court acknowledges Maria within a Witness Record. The acknowledgement is not the same as bringing her back.",
+      "In Arc V, an exhausted man resembling Jonas appears at Amara's door, knows the name Mara, then disappears. The present Jonas has not regained his memories. The stranger's identity remains unconfirmed."
     ],
     "albumSlug": "the-unwritten-dawn",
     "albumTitle": "The Unwritten Dawn",
@@ -125,7 +130,8 @@ export const referenceRecords: CodexReference[] = [
       "maria-veyr",
       "corin-veyr",
       "jonas-venn",
-      "the-unwritten-dawn-archive-05"
+      "the-unwritten-dawn-archive-05",
+      "the-lives-between-archive-01"
     ]
   },
   {
@@ -154,14 +160,16 @@ export const referenceRecords: CodexReference[] = [
     "body": [
       "Jonas Venn is a civilian communications systems engineer. In one history he was engaged to Maria Veyr.",
       "The surviving present does not give him conscious memories of that relationship, even though his ring and everyday habits preserve evidence of it.",
-      "The first Witness Record publicly recognises the relationship without treating it as a restored memory or a reunion."
+      "The first Witness Record publicly recognises the relationship without treating it as a restored memory or a reunion.",
+      "In Arc V, Jonas discovers a retired communications line that answers in a voice resembling his own. Its source is unauthenticated; his conscious memories of Maria have not returned."
     ],
     "albumSlug": "the-unwritten-dawn",
     "albumTitle": "The Unwritten Dawn",
     "related": [
       "maria-veyr",
       "amara-veyr",
-      "corin-veyr"
+      "corin-veyr",
+      "residual-theory"
     ]
   },
   {
@@ -351,17 +359,20 @@ export const referenceRecords: CodexReference[] = [
     "body": [
       "During Arc III, reality begins to present incompatible observations and impossible worlds. The Fractures undermine assumptions about a single consistent account of existence.",
       "Arc IV shows how the consequences reach ordinary lives, records and physical infrastructure, without granting the Court a simple method for restoring certainty.",
-      "The complete origin and ultimate meaning of the Fractures are not established by the released public story."
+      "The complete origin and ultimate meaning of the Fractures are not established by the released public story.",
+      "After Continuance, the Court provisionally labels unusual reports as residual effects; responsive communications, changing places and unexplained contact challenge that classification. The relationship of the incidents to the Fractures remains unproven."
     ],
     "albumSlug": "the-shattered-horizon",
     "albumTitle": "The Shattered Horizon",
     "related": [
       "the-city",
       "the-seeker",
-      "the-shattered-horizon-archive-01"
+      "the-shattered-horizon-archive-01",
+      "residual-theory"
     ]
   },
-  ...firstCircleReferences
+  ...firstCircleReferences,
+  ...resonanceReferences
 ];
 export const narrationRecords: CodexNarration[] = [
   ...narrationsArcZero,
@@ -369,6 +380,7 @@ export const narrationRecords: CodexNarration[] = [
   ...narrationsArcTwo,
   ...narrationsArcThree,
   ...narrationsArcFour,
+  ...narrationsArcFive,
   ...narrationsChronicleMeridian,
   ...narrationsChronicleFirstCircle
 ];

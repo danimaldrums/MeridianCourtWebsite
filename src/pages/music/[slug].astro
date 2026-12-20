@@ -2,12 +2,14 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { arcs, chronicles } from '../../data/albums';
 import { albumStories } from '../../data/album-stories';
+import { listening } from '../../data/listening';
 import { codexBySlug } from '../../data/codex';
 export function getStaticPaths(){
  return [...arcs,...chronicles].map(album=>({params:{slug:album.slug},props:{album}}));
 }
 const {album}=Astro.props;
 const story=albumStories[album.slug];
+const listen=listening[album.slug];
 const base=import.meta.env.BASE_URL.endsWith('/')?import.meta.env.BASE_URL:import.meta.env.BASE_URL+'/';
 const connections=story.references.map(slug=>codexBySlug.get(slug)).filter(Boolean);
 ---
@@ -18,8 +20,20 @@ const connections=story.references.map(slug=>codexBySlug.get(slug)).filter(Boole
 <div class="album-story-cover">{album.cover
 ? <img src={base+album.cover} alt={'Official album cover for '+album.title} width="600" height="600" decoding="async"/>
 : <div class="album-story-cover-placeholder" aria-label={'The approved artwork for '+album.title+' is pending a public optimised copy'}><span>MERIDIAN COURT · CHRONICLES</span><strong>{album.title}</strong><small>OFFICIAL ARTWORK PENDING</small></div>}</div>
-<div class="album-story-heading"><p class="overline">{album.arc} · {album.phase}</p><h1>{album.title}</h1><p class="album-story-tagline">{album.tagline}</p><p class="album-story-opening">{story.opening}</p><a href="#read-the-story" class="album-story-action">Read the story ↓</a></div>
+<div class="album-story-heading"><p class="overline">{album.arc} · {album.phase}</p><h1>{album.title}</h1><p class="album-story-tagline">{album.tagline}</p><p class="album-story-opening">{story.opening}</p><div class="listening-actions">{listen && Object.entries(listen.platforms).map(([platform,url])=><a class="album-story-action" href={url} target="_blank" rel="noopener noreferrer">Listen on {platform} ↗</a>)}</div><a href="#track-list" class="album-story-action">Track list ↓</a> <a href="#read-the-story" class="album-story-action">Read the story ↓</a></div>
 </header>
+{listen && <section id="track-list" class="listening-section" aria-labelledby="track-heading">
+  <h2 id="track-heading">Listen in sequence</h2>
+  <p>Follow the songs and spoken Archives in their original album order.</p>
+  <ol class="recording-list">{listen.recordings.map(recording=><li>
+    <span class="recording-number" aria-label={'Sequence position '+recording.position}>{String(recording.position).padStart(2,'0')}</span>
+    <div class="recording-title"><small>{recording.label}</small><strong>{recording.title}</strong></div>
+    <div class="recording-actions">
+      {recording.archiveSlug && codexBySlug.has(recording.archiveSlug) && <a href={base+'archive/'+recording.archiveSlug+'/'}>Read Archive →</a>}
+      <a href={recording.url} target="_blank" rel="noopener noreferrer" aria-label={'Listen to '+recording.title+' on Suno'}>Suno ↗</a>
+    </div>
+  </li>)}</ol>
+</section>}
 <section id="read-the-story" class="album-story-text">
 <p class="overline">THE STORY BEHIND THE MUSIC</p><h2>A story told across an album</h2>
 <p class="album-story-preface">This guide follows the events and themes of the released album. It includes story spoilers, but leaves the music to tell its own version through songs and spoken Archives.</p>
@@ -35,4 +49,6 @@ const connections=story.references.map(slug=>codexBySlug.get(slug)).filter(Boole
 .album-story-text{max-width:760px;margin:4rem auto}.album-story-text h2,.album-story-connections h2{font:500 clamp(2.3rem,5vw,3.6rem) 'Cormorant Garamond',Georgia,serif}.album-story-preface{line-height:1.8;opacity:.85}.album-story-chapter{margin-top:3rem;padding-top:2rem;border-top:1px solid rgba(173,139,82,.4)}.album-story-chapter h3{font:500 2.4rem 'Cormorant Garamond',Georgia,serif;margin:.5rem 0 1rem}.album-story-chapter p:not(.overline){line-height:1.95;font-size:1.06rem}
 .album-story-connections{border-top:1px solid rgba(173,139,82,.5);padding:2.5rem 0}.album-story-links{display:flex;flex-wrap:wrap;gap:.7rem}.album-story-links a{border:1px solid rgba(173,139,82,.5);padding:.7rem 1rem;text-decoration:none}.album-story-links a:hover,.album-story-action:hover{background:rgba(173,139,82,.15)}.album-story-footer{border-top:1px solid rgba(173,139,82,.4);padding-top:2rem;line-height:1.8}
 @media(max-width:720px){.album-story-hero{grid-template-columns:1fr}.album-story-cover{max-width:340px;margin:auto}.album-story-text{margin:2.5rem auto}}
+.listening-actions{display:flex;flex-wrap:wrap;gap:.5rem}.listening-actions .album-story-action{margin-top:.75rem;background:rgba(173,139,82,.10)}
+.listening-section{max-width:760px;margin:3rem auto;padding:0 0 2rem;border-bottom:1px solid rgba(173,139,82,.4)}.listening-section h2{font:500 clamp(2.3rem,5vw,3.6rem) 'Cormorant Garamond',Georgia,serif}.recording-list{list-style:none;padding:0;margin:1.5rem 0}.recording-list li{display:flex;align-items:center;gap:1rem;padding:1rem 0;border-top:1px solid rgba(173,139,82,.28)}.recording-number{font-variant-numeric:tabular-nums;font-size:.85rem;color:#d0b47c}.recording-title{flex:1;min-width:0}.recording-title small{display:block;font-size:.72rem;letter-spacing:.09em;color:#d0b47c}.recording-title strong{display:block;font-weight:500;line-height:1.3;margin-top:.3rem;overflow-wrap:anywhere}.recording-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.5rem}.recording-actions a{display:inline-flex;align-items:center;min-height:44px;padding:.55rem .7rem;border:1px solid rgba(173,139,82,.55);text-decoration:none;white-space:nowrap;font-size:.82rem}.recording-actions a:hover,.recording-actions a:focus-visible{background:rgba(173,139,82,.15)}@media(max-width:520px){.recording-list li{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:.55rem}.recording-actions{grid-column:2;justify-content:flex-start}.recording-title strong{font-size:.93rem}}
 </style>

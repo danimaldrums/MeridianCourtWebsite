@@ -18,6 +18,7 @@ OUTPUT = ROOT / "public" / "images" / "codex"
 MANIFEST = ROOT / "src" / "data" / "codex-artworks.json"
 CANONICAL_RECORDS = ROOT / "src" / "data" / "codex.ts"
 FIRST_CIRCLE_RECORDS = ROOT / "src" / "data" / "first-circle.ts"
+RESONANCE_RECORDS = ROOT / "src" / "data" / "resonance.ts"
 ALLOWED_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp"}
 MAX_INPUT_BYTES = 16 * 1024 * 1024
 MAX_IMAGE_PIXELS = 24_000_000
@@ -42,7 +43,7 @@ def published_reference_slugs() -> set[str]:
 
     return set(re.findall(
         r'"slug"\s*:\s*"([a-z0-9-]+)"',
-        primary_references + "\n" + chronicle_references,
+        primary_references + "\n" + chronicle_references + "\n" + RESONANCE_RECORDS.read_text(encoding="utf-8"),
     ))
 
 

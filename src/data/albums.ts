@@ -46,6 +46,12 @@ export const arcs: Album[] = [
     summary: 'A world survives beneath a broken horizon. When the past cannot be restored, what deserves to continue?',
     tone: 'dawn',
     cover: 'images/arc-4-the-unwritten-dawn.webp'
+  },
+  {
+    slug: 'the-lives-between', arc: 'ARC V', phase: 'RESONANCE',
+    title: 'The Lives Between', tagline: 'A familiar life looks back.',
+    summary: 'After Continuance, ordinary life begins to return. Familiar voices, impossible streets and unexplained encounters challenge the Court’s understanding of what remains.',
+    tone: 'violet', cover: 'images/arc-5-the-lives-between.png'
   }
 ];
 export const chronicles: Album[] = [

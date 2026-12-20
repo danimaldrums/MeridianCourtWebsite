@@ -1,6 +1,7 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { codexRecords, codexBySlug, type CodexRecord } from '../../data/codex';
+import { archiveRecording } from '../../data/listening';
 import { archiveDesignation } from '../../data/archive-identifiers';
 import artworkOverrides from '../../data/codex-artworks.json';
 import { peopleCompanion } from '../../data/codex-companion-people';
@@ -14,6 +15,7 @@ const { record } = Astro.props as { record: CodexRecord };
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
 const kindLabels = {character:'CHARACTER',location:'LOCATION',phenomenon:'PHENOMENON',history:'HISTORICAL RECORD',narration:'ARCHIVE NARRATION'};
 const album = [...arcs, ...chronicles].find(x => x.slug === record.albumSlug);
+const recording = record.kind==='narration' ? archiveRecording(record.slug) : undefined;
 const designation = record.kind === 'narration' ? archiveDesignation(record.slug) : undefined;
 const artworkOverridesMap = artworkOverrides as Record<string,string>;
 const artworkOverride = artworkOverridesMap[record.slug];
@@ -66,7 +68,7 @@ const hiddenMark = ({ 'the-seeker': { number:1, label:'I', fragment:'A PAGE' }, 
               ? <img class="codex-approved-portrait" src={base + artworkOverride} alt={'Approved Codex illustration for '+record.title} width="360" height="360" loading="lazy"/>
               : artworkPending
                 ? <div class="codex-art-pending" role="img" aria-label={'Illustration pending approval for '+record.title}>
-                    <span class="codex-art-pending-top">CHRONICLES · THE FIRST CIRCLE</span>
+                    <span class="codex-art-pending-top">{album?.arc ?? record.albumTitle}</span>
                     <span class="codex-art-pending-mark" aria-hidden="true">◇</span>
                     <strong>{record.title}</strong>
                     <span class="codex-art-pending-bottom">ARTWORK AWAITING APPROVAL</span>
@@ -75,7 +77,8 @@ const hiddenMark = ({ 'the-seeker': { number:1, label:'I', fragment:'A PAGE' }, 
           <span class="manuscript-plate-caption">{record.kind==='narration' ? 'VOLUME ARTWORK · '+record.albumTitle : artworkOverride ? 'APPROVED CODEX ILLUSTRATION' : artworkPending ? 'ILLUSTRATION TO BE ADDED' : 'ARCHIVIST’S ILLUSTRATION · INTERPRETIVE'}</span>
         </div>
         <p class="manuscript-opening">{record.kind === 'narration' ? ('Recovered testimony · '+(designation?.label || 'ARCHIVE')+' · '+record.albumTitle+'.') : record.summary}</p>
-        <div class="manuscript-provenance"><span>RECORDED IN</span><a href={base + 'music/#' + record.albumSlug}>{record.albumTitle} ↗</a></div>
+        <div class="manuscript-provenance"><span>RECORDED IN</span><a href={base + 'music/' + record.albumSlug + '/'}>{record.albumTitle} ↗</a></div>
+        {recording && <div class="manuscript-provenance"><span>LISTEN TO THIS ARCHIVE</span><a href={recording.url} target="_blank" rel="noopener noreferrer">Suno ↗</a></div>}
         {companion && <section class="manuscript-ledger" aria-label="Reference particulars">
           <h2>From the registry</h2>
           <dl>
@@ -103,7 +106,7 @@ const hiddenMark = ({ 'the-seeker': { number:1, label:'I', fragment:'A PAGE' }, 
           <span class="folio-eyebrow">THE ARCHIVIST'S INTRODUCTION</span>
           {record.body.map(paragraph=><p>{paragraph}</p>)}
         </div>}
-        <details class="manuscript-disclosure">
+        {(record.kind === "narration" || companion) && <details class="manuscript-disclosure">
           <summary>{record.kind==='narration' ? 'Unseal the original narration' : 'Continue reading the chapters'} <span aria-hidden="true">⌄</span></summary>
           <p class="manuscript-spoiler">READER'S CAUTION · The following account may reveal events beyond your current place in the chronology.</p>
           {record.kind==='narration'
@@ -117,7 +120,7 @@ const hiddenMark = ({ 'the-seeker': { number:1, label:'I', fragment:'A PAGE' }, 
                   </section>
                 )}
               </div>}
-        </details>
+        </details>}
         <div class="manuscript-aside">
           <span class="folio-eyebrow">A NOTE IN THE MARGIN</span>
           <p>{record.kind==='narration' ? 'Atmosphere and voice notation, where recorded, remain alongside the testimony.' : 'Where the records hold no answer, the margin remains unfilled.'}</p>

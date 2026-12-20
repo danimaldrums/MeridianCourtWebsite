@@ -50,5 +50,51 @@ export const albumStories: Record<string,{opening:string;chapters:{heading:strin
  {heading:'The catastrophe that moved',paragraphs:['An intervention appears to save their world. For eleven days, the signs are hopeful. Then evidence arrives from another inhabited world, where an unfamiliar civilisation faces a catastrophe that mirrors the one they believed they had stopped.','The problem is not that the Engine gave a false answer: it answered a question confined to one world. Tavian Rho confronts the group with the people whose lives were affected without their consent. The success they celebrated had transferred the cost of survival.']},
  {heading:'A different question',paragraphs:['Reconsidering both worlds, the group faces three families of response: Restoration, Preservation and Cascade. Each involves profound loss. The Engine can show viable consequences, but cannot decide which people deserve to carry them.','When the assumptions of the question change, Adaptation becomes possible. Neither world returns to exactly what it was, yet both can survive through irreversible change. The lesson is not that every problem has a painless solution, but that people must challenge the boundaries of what they are willing to call success.']},
  {heading:'The twelve who stayed',paragraphs:['More perspectives enter the discussion. Authority no longer belongs unchallenged to those with the most knowledge or the most power. Ilyra Sen and the other participants must confront how decisions can remain accountable to the people living with their consequences.','In time twelve remain, without a founding ceremony or a head of the table. They keep listening, questioning and returning when another decision is needed. History will call them the First Circle. The Chronicle does not claim to explain the complete institutional history between these people and the much later Meridian Court.']}
- ],references:['seren-vale','cael-ordan','elara-vey','tavian-rho','ilyra-sen','first-circle-first-world','first-circle-second-world','the-original-first-circle','first-circle-adaptation','the-celestial-engine']}
+ ],references:['seren-vale','cael-ordan','elara-vey','tavian-rho','ilyra-sen','first-circle-first-world','first-circle-second-world','the-original-first-circle','first-circle-adaptation','the-celestial-engine']},
+"the-lives-between":{
+  "opening": "After Continuance, the world begins to recover. Yet the lives people recognise and the histories they remember no longer provide easy answers.",
+  "chapters": [
+    {
+      "heading": "A familiar name",
+      "paragraphs": [
+        "An exhausted man who resembles Jonas comes to Amara Veyr's door and speaks of Mara as though he knows her. When he disappears, the Jonas she can reach still has no conscious memory of Maria. Neither this encounter nor her grief has restored the daughter she lost.",
+        "Jonas hears a voice answering through a retired communications line, while a surveyor discovers a populated street absent from the maps. The Court initially describes such reports as residual effects of the Fracture."
+      ]
+    },
+    {
+      "heading": "Beyond a reflection",
+      "paragraphs": [
+        "At the North Observation Annex, a technician sees an unfamiliar worker through the glass of a passage sealed for eleven years. A warning prompts him to move his colleagues to safety before a gantry fails. The remaining handprint cannot establish who warned him or how.",
+        "Meridian studies the footage and sees a fleeting garden scene with a brother-like figure. She refuses to claim the life she sees as her own lost family. Meanwhile, an analyst discovers apparent gaps in older modelling records; no new question has been put to the Engine, and the meaning of those gaps is uncertain."
+      ]
+    },
+    {
+      "heading": "The room that should not exist",
+      "paragraphs": [
+        "An east service corridor begins to change its dimensions. An engineer encounters a furnished room where the plans show none and orders a retreat, rather than treating an unstable doorway as an invitation to cross.",
+        "A perimeter lead and a woman on apparently incompatible sides of the shifting space try to keep each other safe. They count together as the overlap changes. When it disappears, the woman remains in the Court's corridor. The first response is care, not an attempt to make her a demonstration of theory."
+      ]
+    },
+    {
+      "heading": "A familiar seal, an unfamiliar warning",
+      "paragraphs": [
+        "Among the woman's possessions is a metal credential bearing a familiar outline and a verification mark the Court cannot authenticate. Her account raises questions about the name and purpose of the Court without resolving her origin.",
+        "A disconnected communications circuit then receives a structured but unauthenticated message naming the Meridian Court. Its final warning leaves the investigators with evidence they cannot explain. Who sent it, what it means, and whether the warning can be trusted remain open."
+      ]
+    }
+  ],
+  "references": [
+    "amara-veyr",
+    "jonas-venn",
+    "meridian-asteris",
+    "the-fractures",
+    "the-unknown-visitor",
+    "the-unmapped-street",
+    "north-observation-annex",
+    "the-shifting-corridor",
+    "residual-theory",
+    "the-second-signature",
+    "the-unauthenticated-transmission"
+  ]
+}
 };

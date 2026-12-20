@@ -40,3 +40,17 @@ The following released reference pages have deliberately blank illustration slot
 - `first-circle-adaptation.webp`
 
 The original First Circle worlds are canonically **unnamed**, and the first twelve do not establish a confirmed architectural design or later Court institutional lineage. Illustrations must respect those unknowns. The artwork pipeline recognises all nine slugs and will replace each typographic placeholder with the creator-approved image.
+
+## Arc V — Resonance (20 December 2026)
+
+Upload only individually approved illustrations for these public reference records:
+
+- `the-unknown-visitor.webp`
+- `the-unmapped-street.webp`
+- `north-observation-annex.webp`
+- `the-shifting-corridor.webp`
+- `residual-theory.webp`
+- `the-second-signature.webp`
+- `the-unauthenticated-transmission.webp`
+
+Do not reveal the visitor's unidentified origin, the sender of the transmission or any unreleased narrative. The images are interpretive, not new canon.

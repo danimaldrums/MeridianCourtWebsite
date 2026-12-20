@@ -38,7 +38,7 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
       {arcs.slice(1).map((album) => (
         <li class="timeline-entry">
           <span class="timeline-marker">{album.arc.replace('ARC ', '')}</span>
-          <div><p class="overline">{album.arc} · {album.phase}</p><h2>{album.title}</h2><p>{album.summary}</p></div>
+          <div><p class="overline">{album.arc} · {album.phase}</p><h2><a href={base+'music/'+album.slug+'/'}>{album.title}</a></h2><p>{album.summary}</p></div>
         </li>
       ))}
       <li class="timeline-gap"><span class="timeline-marker">?</span><div>

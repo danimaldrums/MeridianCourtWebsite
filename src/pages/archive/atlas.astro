@@ -24,7 +24,7 @@ const artworkMap = artworks as Record<string,string>;
       {section.entries.map(entry => <article class="atlas-plate">
         <a href={base+'archive/'+entry.slug+'/'} aria-label={'Open Codex record for '+entry.title}>
           {entry.artworkPending && !artworkMap[entry.slug]
-             ? <div class="atlas-art-pending" role="img" aria-label={'Illustration pending approval for '+entry.title}><span>CHRONICLES · THE FIRST CIRCLE</span><strong>{entry.title}</strong><small>ARTWORK TO FOLLOW</small></div>
+             ? <div class="atlas-art-pending" role="img" aria-label={'Illustration pending approval for '+entry.title}><span>{entry.albumTitle}</span><strong>{entry.title}</strong><small>ARTWORK TO FOLLOW</small></div>
              : <img src={base+(artworkMap[entry.slug] || 'images/codex/'+entry.slug+'.svg')} alt={'Interpretive Codex illustration of '+entry.title} width="640" height="640" loading="lazy" decoding="async"/>}
           <h3>{entry.title}</h3>
         </a>
